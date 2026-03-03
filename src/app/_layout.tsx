@@ -2,6 +2,7 @@ import { ClerkProvider } from '@clerk/clerk-expo'
 import { tokenCache } from '@clerk/clerk-expo/token-cache'
 import * as Sentry from '@sentry/react-native'
 import { Slot } from 'expo-router'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import '../../global.css'
 
@@ -25,7 +26,9 @@ function RootLayout() {
   return (
     <ClerkProvider tokenCache={tokenCache}>
       <SafeAreaView className='flex-1 bg-background'>
-        <Slot />
+        <GestureHandlerRootView className='flex-1'>
+          <Slot />
+        </GestureHandlerRootView>
       </SafeAreaView>
     </ClerkProvider>
   )
