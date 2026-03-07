@@ -1,7 +1,9 @@
+import ChatWrapper from '@/components/ChatWrapper'
+import { AppProvider } from '@/contexts/AppProvider'
 import { ClerkProvider } from '@clerk/clerk-expo'
 import { tokenCache } from '@clerk/clerk-expo/token-cache'
 import * as Sentry from '@sentry/react-native'
-import { Slot } from 'expo-router'
+import { Stack } from 'expo-router'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import '../../global.css'
@@ -24,13 +26,17 @@ Sentry.init({
 })
 function RootLayout() {
   return (
-    <ClerkProvider tokenCache={tokenCache}>
-      <SafeAreaView className='flex-1 bg-background'>
-        <GestureHandlerRootView className='flex-1'>
-          <Slot />
-        </GestureHandlerRootView>
-      </SafeAreaView>
-    </ClerkProvider>
+    <GestureHandlerRootView className='flex-1'>
+      <ClerkProvider tokenCache={tokenCache}>
+        <AppProvider>
+          <ChatWrapper>
+            <SafeAreaView className='flex-1 bg-background'>
+              <Stack screenOptions={{ headerShown: false }} />
+            </SafeAreaView>
+          </ChatWrapper>
+        </AppProvider>
+      </ClerkProvider>
+    </GestureHandlerRootView>
   )
 }
 
